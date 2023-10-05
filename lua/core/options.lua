@@ -1,69 +1,112 @@
-local options = {
-  backup = false,                          -- creates a backup file
-  clipboard = "unnamedplus",               -- allows neovim to access the system clipboard
-  cmdheight = 2,                           -- more space in the neovim command line for displaying messages
-  completeopt = { "menuone", "noselect" }, -- mostly just for cmp
-  conceallevel = 0,                        -- so that `` is visible in markdown files
-  fileencoding = "UTF-8",                  -- the encoding written to a file
-  encoding = "UTF-8",
-  hlsearch = true,                         -- highlight all matches on previous search pattern
-  ignorecase = true,                       -- ignore case in search patterns
-  mouse = "a",                             -- allow the mouse to be used in neovim
-  pumheight = 10,                          -- pop up menu height
-  showmode = false,                        -- we don't need to see things like -- INSERT -- anymore
-  showtabline = 2,                         -- always show tabs
-  smartcase = true,                        -- smart case
-  smartindent = true,                      -- make indenting smarter again
-  splitbelow = true,                       -- force all horizontal splits to go below current window
-  splitright = true,                       -- force all vertical splits to go to the right of current window
-  swapfile = false,                        -- creates a swapfile
-  termguicolors = true,                    -- set term gui colors (most terminals support this)
-  timeoutlen = 100,                        -- time to wait for a mapped sequence to complete (in milliseconds)
-  undofile = true,                         -- enable persistent undo
-  updatetime = 300,                        -- faster completion (4000ms default)
-  writebackup = false,                     -- if a file is being edited by another program (or was written to file while editing with another program), it is not allowed to be edited
-  expandtab = true,                        -- convert tabs to spaces
-  shiftwidth = 4,                          -- the number of spaces inserted for each indentation
-  tabstop = 4,                             -- insert 2 spaces for a tab
-  cursorline = true,                       -- highlight the current line
-  number = true,                           -- set numbered lines
-  relativenumber = false,                  -- set relative numbered lines
-  numberwidth = 4,                         -- set number column width to 2 {default 4}
-  signcolumn = "yes",                      -- always show the sign column, otherwise it would shift the text each time
-  wrap = false,                            -- display lines as one long line
-  scrolloff = 8,                           -- is one of my fav
-  sidescrolloff = 8,
-  guifont = "monospace:h16",               -- the font used in graphical neovim applications
-}
+local opt = vim.opt
+opt.encoding = "utf-8"
+opt.fileencoding = "utf-8"
 
-vim.opt.shortmess:append "c"
+opt.scrolloff = 5
+opt.sidescroll = 5
 
-for k, v in pairs(options) do
-  vim.opt[k] = v
+opt.autochdir = false
+
+opt.number = true
+opt.relativenumber = false
+
+-- highlight current row
+opt.cursorline = true
+
+opt.signcolumn = "yes"
+
+opt.colorcolumn = "80"
+
+opt.tabstop = 4
+opt.softtabstop = 4
+opt.shiftround = true
+
+opt.shiftwidth = 4
+
+opt.expandtab = true
+
+opt.autoindent = true
+opt.smartindent = true
+
+opt.ignorecase = true
+opt.smartcase = true
+
+opt.hlsearch = true
+opt.incsearch = true
+
+opt.cmdheight = 1
+
+opt.autoread = true
+
+opt.wrap = false
+opt.whichwrap = "b,s,<,>,[,]"
+
+opt.hidden = true
+
+opt.mouse = "a"
+
+opt.backup = false
+opt.writebackup = false
+opt.swapfile = false
+
+opt.updatetime = 300
+opt.timeoutlen = 600
+
+opt.splitbelow = true
+opt.splitright = true
+
+opt.completeopt = "menu,menuone,noselect,noinsert"
+
+--opt.background = "dark"
+
+opt.termguicolors = true
+
+vim.o.list = false
+vim.o.listchars = "space:·,tab:··,eol:↴"
+
+opt.wildmenu = true
+
+opt.pumheight = 10
+
+opt.showtabline = 1
+
+opt.showmode = false
+
+opt.foldcolumn = "1"
+opt.foldlevel = 99
+opt.foldlevelstart = 99
+opt.foldenable = true
+opt.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:]]
+
+vim.g.zig_fmt_autosave = false
+
+-- diasble netrw
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+-- replace default diagnostic signs
+-- more:https://neovim.io/doc/user/diagnostic.html#diagnostic-signs
+local signs = { Error = "󰅚", Warn = "", Hint = "", Info = "" }
+for type, icon in pairs(signs) do
+	local hl = "DiagnosticSign" .. type
+	vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
 end
 
-vim.cmd "colorscheme darkplus" -- set themes
-vim.cmd "set whichwrap+=<,>,[,],h,l"
-vim.cmd [[set iskeyword+=-]]
-vim.cmd [[set formatoptions-=cro]] -- TODO: this doesn't seem to work
---vim.cmd [[autocmd  CursorHold * lua vim.lsp.buf.hover()]] --auto pop window
-
-vim.api.nvim_create_autocmd ("FileType", {
-  pattern = {
-  "lua",
-  "javascript",
-  "json",
-  "css",
-  "html",
-  "xml",
-  "yaml",
-  "http",
-  "markdown",
-  "lisp",
-  "sh",
-  },
-  callback = function() 
-    vim.opt_local.shiftwidth = 2
-    vim.opt_local.tabstop = 2
-  end
-  })
+-- vim.api.nvim_create_autocmd("FileType", {
+-- 	pattern = {
+-- 		-- "javascript",
+-- 		-- "json",
+-- 		-- "css",
+-- 		-- "html",
+-- 		-- "xml",
+-- 		-- "yaml",
+-- 		-- "http",
+-- 		-- "markdown",
+-- 		-- "lisp",
+-- 		-- "sh",
+-- 	},
+-- 	callback = function()
+-- 		vim.opt_local.shiftwidth = 2
+-- 		vim.opt_local.tabstop = 2
+-- 	end,
+-- })

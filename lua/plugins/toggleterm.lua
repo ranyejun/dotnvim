@@ -1,4 +1,9 @@
-require("toggleterm").setup({
+local status, term = pcall(require, "toggleterm")
+if not status then
+    vim.notify("not found toggleterm")
+    return
+end
+term.setup({
 	size = 20,
 	open_mapping = [[<c-\>]],
 	hide_numbers = true,
@@ -63,3 +68,4 @@ local python = Terminal:new({ cmd = "python", hidden = true })
 function _PYTHON_TOGGLE()
 	python:toggle()
 end
+

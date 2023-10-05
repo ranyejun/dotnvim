@@ -1,90 +1,74 @@
-local telescope = require("telescope")
-local actions = require("telescope.actions")
+local status, telescope = pcall(require, "telescope")
+if not status then
+    vim.notify("not found telescope")
+    return
+end
 
-telescope.setup {
-  defaults = {
-
+telescope.setup({
+    defaults = {
     prompt_prefix = " ",
     selection_caret = " ",
-    path_display = { "smart" },
-
-    mappings = {
-      i = {
-        ["<Delete>"] = actions.delete_buffer,
-
-        ["<C-n>"] = actions.cycle_history_next,
-        ["<C-p>"] = actions.cycle_history_prev,
-
-        ["<C-j>"] = actions.move_selection_next,
-        ["<C-k>"] = actions.move_selection_previous,
-
-        ["<C-c>"] = actions.close,
-        ["<CR>"] = actions.select_default,
-
-        ["<C-x>"] = actions.select_horizontal,
-        ["<C-v>"] = actions.select_vertical,
-        ["<C-t>"] = actions.select_tab,
-
---       ["<C-u>"] = actions.preview_scrolling_up,
---       ["<C-d>"] = actions.preview_scrolling_down,
-
-        ["<PageUp>"] = actions.results_scrolling_up,
-        ["<PageDown>"] = actions.results_scrolling_down,
-
-        ["<Tab>"] = actions.toggle_selection + actions.move_selection_worse,
-        ["<S-Tab>"] = actions.toggle_selection + actions.move_selection_better,
-        ["<C-q>"] = actions.send_to_qflist + actions.open_qflist,
-        ["<M-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
-        ["<C-l>"] = actions.complete_tag,
-        ["<C-_>"] = actions.which_key, -- keys from pressing <C-/>
-      },
-
-      n = {
-        ["<esc>"] = actions.close,
-        ["<CR>"] = actions.select_default,
-        ["<C-x>"] = actions.select_horizontal,
-        ["<C-v>"] = actions.select_vertical,
-        ["<C-t>"] = actions.select_tab,
-
-        ["<Tab>"] = actions.toggle_selection + actions.move_selection_worse,
-        ["<S-Tab>"] = actions.toggle_selection + actions.move_selection_better,
-        ["<C-q>"] = actions.send_to_qflist + actions.open_qflist,
-        ["<M-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
-
-        ["j"] = actions.move_selection_next,
-        ["k"] = actions.move_selection_previous,
-        ["H"] = actions.move_to_top,
-        ["M"] = actions.move_to_middle,
-        ["L"] = actions.move_to_bottom,
-
-        ["gg"] = actions.move_to_top,
-        ["G"] = actions.move_to_bottom,
-
-        ["<C-u>"] = actions.preview_scrolling_up,
-        ["<C-d>"] = actions.preview_scrolling_down,
-
-        ["<PageUp>"] = actions.results_scrolling_up,
-        ["<PageDown>"] = actions.results_scrolling_down,
-
-        ["?"] = actions.which_key,
-      },
+        -- The initial mode entered after opening the pop-up window, the default is insert, it can also be normal
+        initial_mode = "insert",
+        -- Shortcut keys in the window
+        mappings = {
+            i = {
+                -- Moving up and down
+                ["<C-j>"] = "move_selection_next",
+                ["<C-k>"] = "move_selection_previous",
+                ["<Down>"] = "move_selection_next",
+                ["<Up>"] = "move_selection_previous",
+                -- history record
+                ["<C-n>"] = "cycle_history_next",
+                ["<C-p>"] = "cycle_history_prev",
+                -- close the window
+                ["<C-c>"] = "close",
+                -- The preview window scrolls up and down
+                ["<C-u>"] = "preview_scrolling_up",
+                ["<C-d>"] = "preview_scrolling_down",
+                --open style
+                ["<C-h>"] = "select_horizontal",
+                ["<C-v>"] = "select_vertical",
+            },
+        },
+        file_ignore_patterns = { "node_modules", "dist", "__pycache__" },
     },
-  },
-  pickers = {
-    -- Default configuration for builtin pickers goes here:
-    -- picker_name = {
-    --   picker_config_key = value,
-    --   ...
-    -- }
-    -- Now the picker_config_key will be applied every time you call this
-    -- builtin picker
-  },
-  extensions = {
-    -- Your extension configuration goes here:
-    -- extension_name = {
-    --   extension_config_key = value,
-    -- }
-    -- please take a look at the readme of the extension you want to configure
-  },
-}
+    pickers = {
+        -- Built-in pickers configuration
+        find_files = {
+            -- Find files for skinning, supported parameters are: dropdown, cursor, ivy
+            -- theme = "dropdown",
+            hidden = false,
+        },
+    },
+    extensions = {
+         undo = {
+             side_by_side = true,
+             layout_strategy = "vertical",
+             layout_config = {
+                 preview_height = 0.8,
+             },
+         },
+         fzf = {
+             fuzzy = true, -- false will only do exact matching
+             override_generic_sorter = true, -- override the generic sorter
+             override_file_sorter = true, -- override the file sorter
+             case_mode = "smart_case", -- or "ignore_case" or "respect_case"
+             -- the default case_mode is "smart_case"
+         },
+        -- aerial = {
+        --     -- Display symbols as <root>.<parent>.<symbol>
+        --     show_nesting = {
+        --         ["_"] = false, -- This key will be the default
+        --         json = true, -- You can set the option for specific filetypes
+        --         yaml = true,
+        --     },
+        --},
+    },
+})
 
+-- Telescope extensions
+telescope.load_extension("fzf")
+telescope.load_extension("undo")
+telescope.load_extension("projects")
+--telescope.load_extension("aerial")

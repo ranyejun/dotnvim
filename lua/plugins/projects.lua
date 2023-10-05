@@ -1,4 +1,8 @@
-local project = require("project_nvim")
+local status, project = pcall(require, "project_nvim")
+if not status then
+    vim.notify("not found project_nvim")
+    return
+end
 project.setup({
 	---@usage set to false to disable project.nvim.
 	--- This is on by default since it's currently the expected behavior.
@@ -36,5 +40,3 @@ project.setup({
 	---@usage path to store the project history for use in telescope
   datapath = vim.fn.stdpath("data"),
 })
-
-require("telescope").load_extension('projects')

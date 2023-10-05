@@ -1,2 +1,2 @@
-require "plugins"
-require "core"
+require 'core'
+require 'plugins'

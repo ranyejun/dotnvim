@@ -1,0 +1,22 @@
+local servers = {
+        "lua_ls",
+        "rust_analyzer",
+        "awk_ls",
+        "bashls",
+        "cmake",
+        "cssls",
+        "dockerls",
+        "eslint",
+        "jsonls",
+        -- "java_language_server",
+        "vtsls",
+        -- "jq-ls",
+        "vale_ls",
+        -- "nil_ls",
+        "ruff_lsp",
+        "sqlls",
+        "vimls",
+        "yamlls",
+        "pylsp",
+}
+return servers
