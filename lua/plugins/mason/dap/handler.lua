@@ -9,9 +9,14 @@ dap.adapters.lldb = {
 	command = "/usr/bin/lldb-vscode", -- adjust as needed, must be absolute path
 	name = "lldb",
 }
+dap.adapters.gdb = {
+	type = "executable",
+	command = "/usr/bin/gdb", -- adjust as needed, must be absolute path
+	name = "gdb",
+}
 dap.configurations.rust = {
 	{
-		name = "Launch",
+		name = "Launch With LLDB",
 		type = "lldb",
 		request = "launch",
 		program = function()
@@ -38,6 +43,16 @@ dap.configurations.rust = {
 			return commands
 		end,
 	},
+  --   {
+  --   name = "Launch With GDB",
+  --   type = "gdb",
+  --   request = "launch",
+  --   program = function()
+  --     return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/target/debug/', 'file')
+  --   end,
+  --   cwd = '${workspaceFolder}',
+  --   stopAtEntry = false,
+  -- },
 }
 
 dap.adapters.python = function(cb, config)

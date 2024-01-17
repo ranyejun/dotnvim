@@ -3,6 +3,12 @@ if not status then
     vim.notify("not found nvim-treesitter")
     return
 end
+local status, ts_context_commentstring = pcall(require, "ts_context_commentstring")
+if not status then
+    vim.notify("not found ts_context_commentstring")
+    return
+end
+ts_context_commentstring.setup{}
 
 treesitter.setup({
     ensure_installed = {
@@ -68,7 +74,5 @@ treesitter.setup({
             scope_incremental = "<TAB>",
         },
     },
-    context_commentstring = {
-        enable = true,
-    },
 })
+vim.g.skip_ts_context_commentstring_module = true

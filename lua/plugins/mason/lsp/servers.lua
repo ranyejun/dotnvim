@@ -18,5 +18,6 @@ local servers = {
         "vimls",
         "yamlls",
         "pylsp",
+        "taplo",
 }
 return servers

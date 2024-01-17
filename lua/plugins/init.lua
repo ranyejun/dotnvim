@@ -226,6 +226,9 @@ require("lazy").setup({
 	{
 		"theHamsta/nvim-dap-virtual-text",
 		event = "VeryLazy",
+        config = function ()
+           require("plugins.dap-virtual-text")
+        end,
 	},
 	{
 		"folke/trouble.nvim",

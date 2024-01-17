@@ -97,6 +97,8 @@ keymap("n", "<leader>fe", ":Telescope diagnostics<CR>", opts)
 keymap("n", "<leader>fu", ":Telescope undo<cr>", opts)
 -- find projects
 keymap("n", "<leader>fp", ":Telescope projects<CR>", opts)
+-- open registers
+keymap("n", "<leader>fr", ":Telescope registers<CR>", opts)
 
 -- buffer
 -- save
