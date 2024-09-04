@@ -75,10 +75,10 @@ keymap("n", "<leader>e", ":NvimTreeToggle<CR>", opts)
 
 -- bufferline
 keymap("n", "<Tab>", ":BufferLineCycleNext<cr>", opts)
-keymap("n", "bn", ":BufferLineCycleNext<cr>", opts)
+-- keymap("n", "bn", ":BufferLineCycleNext<cr>", opts)
 keymap("n", "<S-Tab>", ":BufferLineCyclePrev<cr>", opts)
-keymap("n", "bp", ":BufferLineCyclePrev<cr>", opts)
-keymap("n", "bd", ":Bdelete<cr>", opts)
+--- keymap("n", "bp", ":BufferLineCyclePrev<cr>", opts)
+keymap("n", "<leader>bc", ":Bdelete<cr>", opts)
 keymap("n", "<leader>bl", ":BufferLineCloseRight<cr>", opts)
 keymap("n", "<leader>bh", ":BufferLineCloseLeft<cr>", opts)
 keymap("n", "<leader>bn", ":BufferLineMoveNext<cr>", opts)

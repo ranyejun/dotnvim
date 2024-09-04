@@ -1,11 +1,11 @@
 local status, dapui = pcall(require, "dapui")
 if not status then
-    vim.notify("not found dapui")
+    vim.notify("")
     return
 end
 local status, dap = pcall(require, "dap")
 if not status then
-    vim.notify("not found dap")
+    vim.notify("")
     return
 end
 -- dapui.Config = {
