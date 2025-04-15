@@ -121,7 +121,12 @@ keymap("n", "<leader>xr", ":TroubleToggle lsp_references<CR>", opts)
 keymap("n", "<F3>", ":AerialToggle<CR>", opts)
 
 -- format
-keymap("n", "<C-x><C-l>", ":GuardFmt<CR>", opts)
+keymap("n", "<C-x><C-l>", ":Guard fmt<CR>", opts)
+keymap("n", "<C-x><C-k>", "<ESC>gg=G``<CR>", opts)
+
+-- hlsearch
+keymap("n", "<leader>0", ":set nohls<CR>", opts)
+
 
 -- lsp
 keymap("n", "<F2>", ":LspStart<CR>", opts)
@@ -157,12 +162,12 @@ keymap("n", "<leader>dl", "<cmd>lua require('dap').run_last()<cr>", opts)
 keymap("n", "<leader>dh", "<cmd>lua require('dap.ui.widgets').hover()<cr>", opts)
 keymap("n", "<leader>dp", "<cmd>lua require('dap.ui.widgets').preview()<cr>", opts)
 vim.keymap.set("n", "<Leader>df", function()
-	local widgets = require("dap.ui.widgets")
-	widgets.centered_float(widgets.frames)
+    local widgets = require("dap.ui.widgets")
+    widgets.centered_float(widgets.frames)
 end)
 vim.keymap.set("n", "<Leader>ds", function()
-	local widgets = require("dap.ui.widgets")
-	widgets.centered_float(widgets.scopes)
+    local widgets = require("dap.ui.widgets")
+    widgets.centered_float(widgets.scopes)
 end)
 
 -- Terminal --

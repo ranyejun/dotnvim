@@ -13,7 +13,7 @@ local servers = {
         -- "jq-ls",
         "vale_ls",
         -- "nil_ls",
-        "ruff_lsp",
+        "ruff",
         "sqlls",
         "vimls",
         "yamlls",
