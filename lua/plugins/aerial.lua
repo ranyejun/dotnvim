@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, aerial = pcall(require, "aerial")
 if not status then
     vim.notify("not found aerial")

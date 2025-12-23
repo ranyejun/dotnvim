@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, comment = pcall(require, "Comment")
 if not status then
     vim.notify("not found Comment")

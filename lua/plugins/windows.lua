@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, windows = pcall(require, "windows")
 if not status then
     vim.notify("not found windows")

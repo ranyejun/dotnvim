@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, ufo = pcall(require, "ufo")
 if not status then
     vim.notify("not found ufo")

@@ -1,6 +1,7 @@
 local opt = vim.opt
 opt.encoding = "utf-8"
 opt.fileencoding = "utf-8"
+opt.fileencodings = "ucs-bom,utf-8,cp936,gb18030,big5,euc-jp,euc-kr"
 
 opt.scrolloff = 5
 opt.sidescroll = 5
@@ -15,7 +16,9 @@ opt.cursorline = true
 
 opt.signcolumn = "yes"
 
-opt.colorcolumn = "80"
+if not vim.g.vscode then
+    opt.colorcolumn = "80"
+end
 
 opt.tabstop = 4
 opt.softtabstop = 4

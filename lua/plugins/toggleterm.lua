@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, term = pcall(require, "toggleterm")
 if not status then
     vim.notify("not found toggleterm")

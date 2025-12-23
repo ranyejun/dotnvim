@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status_cmp, cmp = pcall(require, "cmp")
 if not status_cmp then
     vim.notify("not found cmp")

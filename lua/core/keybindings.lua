@@ -5,6 +5,8 @@ local opts = { noremap = true, silent = true }
 -- Shorten function name
 local keymap = vim.api.nvim_set_keymap
 
+-- release keymap
+keymap("", "<C-E>", "<Nop>", opts)
 --Remap space as leader key
 keymap("", "<Space>", "<Nop>", opts)
 vim.g.mapleader = " "
@@ -23,11 +25,13 @@ vim.g.maplocalleader = " "
 keymap("n", "<leader>q", ":q<CR>", opts)
 keymap("n", "<leader><S-Q>", ":q!<CR>", opts)
 
+if not vim.g.vscode then
 -- Better window navigation
 keymap("n", "<C-h>", "<C-w>h", opts)
 keymap("n", "<C-j>", "<C-w>j", opts)
 keymap("n", "<C-k>", "<C-w>k", opts)
 keymap("n", "<C-l>", "<C-w>l", opts)
+end
 
 -- Resize with arrows
 keymap("n", "<C-Up>", ":resize -2<CR>", opts)

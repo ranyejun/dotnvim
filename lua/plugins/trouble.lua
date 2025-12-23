@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, trouble = pcall(require, "trouble")
 if not status then
     vim.notify("not found trouble")

@@ -1,3 +1,7 @@
+if vim.g.vscode then
+    return
+end
+
 local status, vt = pcall(require, "nvim-dap-virtual-text")
 if not status then
     vim.notify("not found nvim-dap-virtual-text")

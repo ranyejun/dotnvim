@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, nvim_tree = pcall(require, "nvim-tree")
 if not status then
 	vim.notify("not found nvim-tree")

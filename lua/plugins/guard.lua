@@ -1,3 +1,6 @@
+if vim.g.vscode then
+    return
+end
 local status, guard = pcall(require, "guard")
 if not status then
     vim.notify("not found guard")
