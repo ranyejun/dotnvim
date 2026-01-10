@@ -17,7 +17,7 @@ opt.cursorline = true
 opt.signcolumn = "yes"
 
 if not vim.g.vscode then
-    opt.colorcolumn = "80"
+	opt.colorcolumn = "80"
 end
 
 opt.tabstop = 4
