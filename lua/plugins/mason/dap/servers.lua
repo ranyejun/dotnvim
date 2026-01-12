@@ -1,9 +1,5 @@
 local servers = {
-  "python",
-  "bash",
-  "javadbg",
-  "codelldb",
-  "debugpy",
+	"gdb",
 }
 
 return servers
