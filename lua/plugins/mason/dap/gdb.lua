@@ -26,7 +26,9 @@ dap.configurations.rust = {
 		type = "rust-gdb",
 		request = "launch",
 		program = function()
-			return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/", "file")
+			local cwd = vim.fn.getcwd()
+			local project_name = vim.fn.fnamemodify(cwd, ":t")
+			return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/" .. project_name, "file")
 		end,
 		args = {},
 		cwd = "${workspaceFolder}",

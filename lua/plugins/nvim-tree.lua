@@ -1,5 +1,5 @@
 if vim.g.vscode then
-    return
+	return
 end
 local status, nvim_tree = pcall(require, "nvim-tree")
 if not status then
@@ -20,7 +20,7 @@ nvim_tree.setup({
 			-- 首次打开大小适配
 			resize_window = true,
 			-- 打开文件时关闭
-			quit_on_open = true,
+			quit_on_open = false,
 		},
 	},
 	update_focused_file = {

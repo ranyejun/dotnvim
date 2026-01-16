@@ -6,6 +6,7 @@ local servers = {
 	"pylsp",
 	"vimls",
 	"yamlls",
+	"hyprls",
 }
 
 return servers
