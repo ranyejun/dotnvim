@@ -1,12 +1,12 @@
 local status, dapui = pcall(require, "dapui")
 if not status then
-    vim.notify("")
-    return
+	vim.notify("dapui not found")
+	return
 end
 local status, dap = pcall(require, "dap")
 if not status then
-    vim.notify("")
-    return
+	vim.notify("dap not found")
+	return
 end
 -- dapui.Config = {
 --   controls = {
@@ -80,17 +80,15 @@ end
 -- }
 dapui.setup()
 
-dap.listeners.after.event_initialized["dapui_config"] = function()
-  dapui.open()
-  -- dap.repl.open()
+dap.listeners.before.attach.dapui_config = function()
+	dapui.open()
 end
-
-dap.listeners.before.event_terminated["dapui_config"] = function()
-    dapui.close({})
-    -- dap.repl.close()
+dap.listeners.before.launch.dapui_config = function()
+	dapui.open()
 end
-
-dap.listeners.before.event_exited["dapui_config"] = function()
-    dapui.close({})
-    -- dap.repl.close()
+dap.listeners.before.event_terminated.dapui_config = function()
+	dapui.close()
+end
+dap.listeners.before.event_exited.dapui_config = function()
+	dapui.close()
 end

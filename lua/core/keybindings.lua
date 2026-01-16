@@ -26,11 +26,11 @@ keymap("n", "<leader>q", ":q<CR>", opts)
 keymap("n", "<leader><S-Q>", ":q!<CR>", opts)
 
 if not vim.g.vscode then
--- Better window navigation
-keymap("n", "<C-h>", "<C-w>h", opts)
-keymap("n", "<C-j>", "<C-w>j", opts)
-keymap("n", "<C-k>", "<C-w>k", opts)
-keymap("n", "<C-l>", "<C-w>l", opts)
+	-- Better window navigation
+	keymap("n", "<C-h>", "<C-w>h", opts)
+	keymap("n", "<C-j>", "<C-w>j", opts)
+	keymap("n", "<C-k>", "<C-w>k", opts)
+	keymap("n", "<C-l>", "<C-w>l", opts)
 end
 
 -- Resize with arrows
@@ -71,8 +71,9 @@ keymap("x", "K", ":move '<-2<CR>gv-gv", opts)
 -- Debug
 keymap("n", "<F7>", "<cmd>lua require('dap').step_into()<cr>", opts)
 keymap("n", "<F8>", "<cmd>lua require('dap').step_over()<cr>", opts)
-keymap("n", "<S-F9>", "<cmd>lua require('dap').step_out()<cr>", opts)
+keymap("n", "<S-F8>", "<cmd>lua require('dap').step_out()<cr>", opts)
 keymap("n", "<F9>", "<cmd>lua require('dap').continue()<cr>", opts)
+keymap("n", "<leader><F8>", "<cmd>lua require('dap').toggle_breakpoint()<cr>", opts)
 
 -- nvim-tree
 keymap("n", "<leader>e", ":NvimTreeToggle<CR>", opts)
@@ -131,7 +132,6 @@ keymap("n", "<C-x><C-k>", "<ESC>gg=G``<CR>", opts)
 -- hlsearch
 keymap("n", "<leader>0", ":set nohls<CR>", opts)
 
-
 -- lsp
 keymap("n", "<F2>", ":LspStart<CR>", opts)
 keymap("n", "<leader>ls", ":LspRestart<CR>", opts)
@@ -166,12 +166,12 @@ keymap("n", "<leader>dl", "<cmd>lua require('dap').run_last()<cr>", opts)
 keymap("n", "<leader>dh", "<cmd>lua require('dap.ui.widgets').hover()<cr>", opts)
 keymap("n", "<leader>dp", "<cmd>lua require('dap.ui.widgets').preview()<cr>", opts)
 vim.keymap.set("n", "<Leader>df", function()
-    local widgets = require("dap.ui.widgets")
-    widgets.centered_float(widgets.frames)
+	local widgets = require("dap.ui.widgets")
+	widgets.centered_float(widgets.frames)
 end)
 vim.keymap.set("n", "<Leader>ds", function()
-    local widgets = require("dap.ui.widgets")
-    widgets.centered_float(widgets.scopes)
+	local widgets = require("dap.ui.widgets")
+	widgets.centered_float(widgets.scopes)
 end)
 
 -- Terminal --
